@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venktesh Misra — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080d1a;--bg2:#0d1526;--bg3:#121d38;
+  --accent:#00e5a0;--accent2:#00b8ff;--accent3:#c87aff;
+  --text:#e8eaf6;--muted:#8892a4;
+  --border:rgba(255,255,255,0.07);--card:rgba(255,255,255,0.035);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;
+  background:rgba(8,13,26,0.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 6%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:21px;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.02em;transition:color .2s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px}
+
+/* LAYOUT */
+section{padding:96px 8%}
+section:first-of-type{padding-top:140px}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.section-label::after{content:'';flex:0 0 56px;height:1px;background:var(--accent)}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:var(--text);margin-bottom:48px}
+
+/* HERO */
+#home{min-height:100vh;display:flex;align-items:center;position:relative;
+  background:radial-gradient(ellipse 90% 70% at 65% 35%,rgba(0,229,160,.055) 0%,transparent 65%),
+             radial-gradient(ellipse 60% 50% at 15% 85%,rgba(0,184,255,.045) 0%,transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;width:100%}
+.hero-tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--accent)}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(44px,6.5vw,80px);font-weight:800;line-height:1.02;color:var(--text);margin-bottom:16px}
+.hero-name span{color:var(--accent)}
+.hero-role{font-size:clamp(17px,2.2vw,24px);color:var(--muted);font-weight:300;margin-bottom:24px}
+.hero-role strong{color:var(--accent2);font-weight:500}
+.hero-desc{font-size:15.5px;color:var(--muted);line-height:1.85;max-width:540px;margin-bottom:36px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.btn-primary{background:var(--accent);color:#080d1a;padding:13px 30px;border-radius:4px;font-weight:700;font-size:13.5px;text-decoration:none;letter-spacing:.03em;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,229,160,.28)}
+.btn-outline{border:1px solid var(--border);color:var(--text);padding:13px 30px;border-radius:4px;font-weight:500;font-size:13.5px;text-decoration:none;letter-spacing:.02em;transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:32px}
+.hero-stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--accent)}
+.hero-stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hero-avatar{width:260px;height:310px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:80px;font-weight:800;color:var(--accent);flex-shrink:0;position:relative}
+.hero-avatar::after{content:'';position:absolute;bottom:-14px;right:-14px;width:72px;height:72px;border:2px solid rgba(0,229,160,.3);border-radius:5px;z-index:-1}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:72px;align-items:start}
+.about-photo-wrap{position:relative}
+.about-photo{width:100%;aspect-ratio:4/5;background:var(--bg3);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:68px;font-weight:800;color:var(--accent)}
+.about-photo-wrap::after{content:'';position:absolute;bottom:-14px;right:-14px;width:72px;height:72px;border:2px solid rgba(0,229,160,.25);border-radius:4px}
+.about-bio{font-size:15.5px;color:var(--muted);line-height:1.9;margin-bottom:28px}
+.about-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.detail-item{display:flex;align-items:flex-start;gap:9px}
+.detail-arrow{color:var(--accent);font-size:12px;margin-top:4px;flex-shrink:0}
+.detail-label{font-size:12.5px;font-weight:600;color:var(--text)}
+.detail-val{font-size:12.5px;color:var(--muted)}
+
+/* SKILLS */
+#skills{background:var(--bg)}
+.skills-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:26px;transition:border-color .2s}
+.skill-cat:hover{border-color:rgba(0,229,160,.25)}
+.skill-cat-header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.skill-cat-icon{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.cat-frontend .skill-cat-icon{background:rgba(0,184,255,.12);color:var(--accent2)}
+.cat-backend .skill-cat-icon{background:rgba(0,229,160,.12);color:var(--accent)}
+.cat-ai .skill-cat-icon{background:rgba(200,122,255,.12);color:var(--accent3)}
+.cat-db .skill-cat-icon{background:rgba(255,170,68,.12);color:#ffaa44}
+.cat-devops .skill-cat-icon{background:rgba(255,96,96,.12);color:#ff6060}
+.cat-lang .skill-cat-icon{background:rgba(0,229,160,.1);color:var(--accent)}
+.skill-cat-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+.skill-tag{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:3px;padding:5px 11px;font-size:12px;color:var(--muted);transition:border-color .2s,color .2s}
+.skill-tag:hover{border-color:rgba(0,229,160,.4);color:var(--text)}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2)}
+.exp-timeline{position:relative}
+.exp-timeline::before{content:'';position:absolute;left:0;top:10px;bottom:0;width:1px;background:var(--border)}
+.exp-item{padding-left:36px;margin-bottom:52px;position:relative}
+.exp-item::before{content:'';position:absolute;left:-5px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg2)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.exp-company{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--text)}
+.exp-period{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;background:var(--card);border:1px solid var(--border);padding:4px 10px;border-radius:3px}
+.exp-role{font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:14px}
+.exp-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.exp-tech{font-size:11.5px;color:var(--accent2);background:rgba(0,184,255,.08);border:1px solid rgba(0,184,255,.15);padding:3px 9px;border-radius:3px}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:9px}
+.exp-bullets li{font-size:13.5px;color:var(--muted);line-height:1.75;padding-left:18px;position:relative}
+.exp-bullets li::before{content:'›';position:absolute;left:0;color:var(--accent);font-size:15px;line-height:1.6}
+.exp-highlight{background:rgba(0,229,160,.1);color:var(--accent);padding:1px 6px;border-radius:3px;font-size:12.5px;font-weight:600}
+
+/* PROJECTS */
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.proj-card:hover{border-color:rgba(0,229,160,.3);transform:translateY(-4px)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start}
+.proj-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.proj-links{display:flex;gap:10px}
+.proj-link{color:var(--muted);font-size:16px;text-decoration:none;transition:color .2s}
+.proj-link:hover{color:var(--accent)}
+.proj-name{font-family:'Syne',sans-serif;font-size:15.5px;font-weight:700;color:var(--text)}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75;flex:1}
+.proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.proj-tech{font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--border);padding:3px 8px;border-radius:3px}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--bg2)}
+.achiev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.achiev-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px;transition:border-color .2s,transform .2s}
+.achiev-card:hover{border-color:rgba(0,229,160,.3);transform:translateY(-4px)}
+.achiev-icon{font-size:28px;margin-bottom:14px}
+.achiev-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
+.achiev-desc{font-size:13px;color:var(--muted);line-height:1.72}
+
+/* EDUCATION */
+#education{background:var(--bg)}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:32px;display:flex;gap:24px;align-items:flex-start;max-width:660px;transition:border-color .2s}
+.edu-card:hover{border-color:rgba(0,229,160,.3)}
+.edu-icon{width:50px;height:50px;border-radius:8px;background:rgba(0,229,160,.1);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--accent);flex-shrink:0}
+.edu-degree{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+.edu-school{font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:4px}
+.edu-year{font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.edu-cgpa{display:inline-block;background:rgba(0,229,160,.1);color:var(--accent);font-size:13px;font-weight:600;padding:4px 12px;border-radius:3px}
+
+/* CONTACT */
+#contact{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.contact-intro{font-size:15.5px;color:var(--muted);line-height:1.85;margin-bottom:28px}
+.contact-items{display:flex;flex-direction:column;gap:14px}
+.contact-item{display:flex;align-items:center;gap:14px}
+.contact-icon{width:40px;height:40px;border-radius:7px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--accent);flex-shrink:0}
+.contact-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.contact-val{font-size:13.5px;color:var(--text);font-weight:500}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.form-group input,.form-group textarea{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:11px 13px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13.5px;outline:none;transition:border-color .2s;resize:vertical}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{min-height:110px}
+.btn-send{background:var(--accent);color:#080d1a;padding:13px 26px;border-radius:4px;font-weight:700;font-size:13.5px;border:none;cursor:pointer;letter-spacing:.02em;transition:transform .2s,box-shadow .2s;align-self:flex-start}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,229,160,.28)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:28px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.footer-name{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.footer-name span{color:var(--accent)}
+.footer-copy{font-size:12.5px;color:var(--muted)}
+.footer-links{display:flex;gap:16px}
+.footer-links a{color:var(--muted);font-size:16px;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--accent)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{animation:fadeUp .5s .1s both}
+.hero-name{animation:fadeUp .5s .2s both}
+.hero-role{animation:fadeUp .5s .3s both}
+.hero-desc{animation:fadeUp .5s .35s both}
+.hero-btns{animation:fadeUp .5s .4s both}
+.hero-stats{animation:fadeUp .5s .5s both}
+.hero-avatar{animation:fadeUp .6s .15s both}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-avatar{display:none}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-photo-wrap{max-width:260px}
+  .skills-categories{grid-template-columns:repeat(2,1fr)}
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .achiev-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  section{padding:72px 5%}
+  .skills-categories,.projects-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-links{gap:14px}
+  .nav-links a{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Venktesh<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">Available for opportunities</div>
+      <h1 class="hero-name">Hi, I'm<br><span>Venktesh Misra</span></h1>
+      <p class="hero-role"><strong>Full Stack Developer</strong> &amp; Agentic AI Engineer</p>
+      <p class="hero-desc">I build end-to-end digital products — from pixel-perfect frontends to blazing-fast backend APIs and intelligent AI-powered systems. Currently shipping EV infrastructure at KazamEV Tech.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">2+</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">1M+</div>
+          <div class="hero-stat-label">Transactions / mo</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">1000+</div>
+          <div class="hero-stat-label">Problems Solved</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-avatar">VM</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-photo-wrap">
+      <div class="about-photo">VM</div>
+    </div>
+    <div>
+      <p class="about-bio">I'm a Full Stack Developer with a strong focus on backend engineering and Agentic AI. With experience across the entire stack — React frontends, Node.js/Express APIs, and cloud-native deployments — I love building products that are both powerful and elegant.</p>
+      <p class="about-bio">At Dhamm.AI and KazamEV Tech, I've shipped everything from real-time AI chatbots and LangChain-powered agent workflows to unified EV payment systems handling millions of monthly transactions. I care deeply about performance, clean architecture, and systems that scale.</p>
+      <div class="about-details">
+        <div class="detail-item">
+          <span class="detail-arrow">›</span>
+          <div><div class="detail-label">City</div><div class="detail-val">Lucknow, India</div></div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-arrow">›</span>
+          <div><div class="detail-label">Phone</div><div class="detail-val">+91 8115151342</div></div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-arrow">›</span>
+          <div><div class="detail-label">Email</div><div class="detail-val">venktesh.iet.btech@gmail.com</div></div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-arrow">›</span>
+          <div><div class="detail-label">Degree</div><div class="detail-val">B.Tech CSE — IET Lucknow</div></div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="display:inline-block">Hire Me →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Technical Skills</p>
+  <h2 class="section-title">My Stack</h2>
+  <div class="skills-categories">
+    <div class="skill-cat cat-frontend">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="skill-cat-name">Frontend</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">React</span><span class="skill-tag">Redux</span><span class="skill-tag">TypeScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-cat cat-backend">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon"><i class="fas fa-server"></i></div>
+        <div class="skill-cat-name">Backend</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">TypeScript</span><span class="skill-tag">JWT Auth</span><span class="skill-tag">WebSockets</span><span class="skill-tag">Streams</span>
+      </div>
+    </div>
+    <div class="skill-cat cat-ai">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon"><i class="fas fa-brain"></i></div>
+        <div class="skill-cat-name">AI / LLM</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">LangChain</span><span class="skill-tag">Agentic AI</span><span class="skill-tag">MCP</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Gemini API</span><span class="skill-tag">RAG</span>
+      </div>
+    </div>
+    <div class="skill-cat cat-db">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon"><i class="fas fa-database"></i></div>
+        <div class="skill-cat-name">Databases</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">MongoDB</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">Redis</span><span class="skill-tag">Indexing</span><span class="skill-tag">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-cat cat-devops">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon"><i class="fas fa-cloud"></i></div>
+        <div class="skill-cat-name">DevOps &amp; Cloud</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Linux</span><span class="skill-tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-cat cat-lang">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon"><i class="fas fa-code"></i></div>
+        <div class="skill-cat-name">Languages &amp; CS</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">C++</span><span class="skill-tag">DSA</span><span class="skill-tag">System Design</span><span class="skill-tag">OOP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work Experience</p>
+  <h2 class="section-title">Where I've Worked</h2>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">KazamEV Tech</div>
+        <div class="exp-period">Nov 2025 — Present</div>
+      </div>
+      <div class="exp-role">Software Development Engineer I</div>
+      <div class="exp-stack">
+        <span class="exp-tech">Node.js</span><span class="exp-tech">Express.js</span><span class="exp-tech">PostgreSQL</span><span class="exp-tech">Docker</span><span class="exp-tech">AWS</span><span class="exp-tech">Payment APIs</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Designed and developed scalable backend services and RESTful APIs supporting EV charging infrastructure and fleet management operations.</li>
+        <li>Optimized API response time from <span class="exp-highlight">20s → under 2s</span> by implementing efficient database indexing strategies and query optimization.</li>
+        <li>Built a unified payment system handling transactions across all swapping stations ensuring seamless, reliable payment processing.</li>
+        <li>Integrated third-party APIs and payment gateways, improving system interoperability and transaction reliability.</li>
+        <li>Contributed to CI/CD pipeline improvements and deployment automation using Docker and cloud services.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Dhamm.AI</div>
+        <div class="exp-period">Dec 2023 — Nov 2025</div>
+      </div>
+      <div class="exp-role">Software Development Engineer I</div>
+      <div class="exp-stack">
+        <span class="exp-tech">Node.js</span><span class="exp-tech">React</span><span class="exp-tech">MongoDB</span><span class="exp-tech">LangChain</span><span class="exp-tech">OpenAI</span><span class="exp-tech">MCP</span><span class="exp-tech">Redis</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Engineered a scalable full-stack AI chatbot using Node.js, React, and MongoDB, integrating OpenAI/Gemini APIs for real-time context-aware conversations.</li>
+        <li>Implemented agentic AI workflows with <span class="exp-highlight">LangChain + MCP</span>, enabling LLM agents to autonomously interact with external tools, APIs, and data sources.</li>
+        <li>Built a subscription API processing <span class="exp-highlight">1M+ transactions/month</span> with real-time payment status checks.</li>
+        <li>Achieved a <span class="exp-highlight">40% API performance boost</span> by eliminating redundant network calls and consolidating data requests.</li>
+        <li>Cut average processing time from 8s → 5s by redesigning multi-call endpoints into single unified requests.</li>
+        <li>Launched role-based auth for 80 admins — resulting in <span class="exp-highlight">50% fewer help desk queries</span>.</li>
+        <li>Built automated meeting reminder system via Google Calendar API integration.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">Things I've Built</h2>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(0,229,160,.1);color:var(--accent)"><i class="fas fa-robot"></i></div>
+        <div class="proj-links"><a href="#" class="proj-link"><i class="fab fa-github"></i></a><a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i></a></div>
+      </div>
+      <div class="proj-name">AI Chatbot Platform</div>
+      <p class="proj-desc">Full-stack real-time AI chatbot with context-aware interactions, secure JWT auth, and conversation storage. Integrates OpenAI and Gemini APIs.</p>
+      <div class="proj-stack"><span class="proj-tech">Node.js</span><span class="proj-tech">React</span><span class="proj-tech">MongoDB</span><span class="proj-tech">OpenAI API</span><span class="proj-tech">WebSockets</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(200,122,255,.1);color:var(--accent3)"><i class="fas fa-brain"></i></div>
+        <div class="proj-links"><a href="#" class="proj-link"><i class="fab fa-github"></i></a><a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i></a></div>
+      </div>
+      <div class="proj-name">Agentic AI Workflow Engine</div>
+      <p class="proj-desc">LLM-powered agent system using LangChain and MCP for autonomous tool use, API calls, and dynamic task execution — zero human-in-the-loop required.</p>
+      <div class="proj-stack"><span class="proj-tech">LangChain</span><span class="proj-tech">MCP</span><span class="proj-tech">Node.js</span><span class="proj-tech">Gemini API</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(0,184,255,.1);color:var(--accent2)"><i class="fas fa-bolt"></i></div>
+        <div class="proj-links"><a href="#" class="proj-link"><i class="fab fa-github"></i></a><a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i></a></div>
+      </div>
+      <div class="proj-name">EV Unified Payment System</div>
+      <p class="proj-desc">Payment infrastructure for an EV fleet handling all swapping station transactions with sub-2s response times and high reliability at scale.</p>
+      <div class="proj-stack"><span class="proj-tech">Node.js</span><span class="proj-tech">PostgreSQL</span><span class="proj-tech">Docker</span><span class="proj-tech">AWS</span><span class="proj-tech">Payment APIs</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(255,170,68,.1);color:#ffaa44"><i class="fas fa-comments"></i></div>
+        <div class="proj-links"><a href="#" class="proj-link"><i class="fab fa-github"></i></a><a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i></a></div>
+      </div>
+      <div class="proj-name">Discussion Forum</div>
+      <p class="proj-desc">Interactive discussion platform with real-time commenting, user engagement features, and role-based access control for 80+ admins.</p>
+      <div class="proj-stack"><span class="proj-tech">React</span><span class="proj-tech">Node.js</span><span class="proj-tech">MongoDB</span><span class="proj-tech">Redis</span><span class="proj-tech">JWT</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(255,96,96,.1);color:#ff6060"><i class="fas fa-calendar-check"></i></div>
+        <div class="proj-links"><a href="#" class="proj-link"><i class="fab fa-github"></i></a><a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i></a></div>
+      </div>
+      <div class="proj-name">Smart Meeting Notifier</div>
+      <p class="proj-desc">Automated email notification system integrated with Google Calendar API that sends intelligent meeting reminders and follow-up messages.</p>
+      <div class="proj-stack"><span class="proj-tech">Node.js</span><span class="proj-tech">Google Calendar API</span><span class="proj-tech">Nodemailer</span><span class="proj-tech">Cron Jobs</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(0,229,160,.1);color:var(--accent)"><i class="fas fa-shield-alt"></i></div>
+        <div class="proj-links"><a href="#" class="proj-link"><i class="fab fa-github"></i></a><a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i></a></div>
+      </div>
+      <div class="proj-name">RESTful API Ecosystem</div>
+      <p class="proj-desc">Production-grade API framework with JWT auth, middleware-based authorization, file uploads, comprehensive logging, and third-party service integrations.</p>
+      <div class="proj-stack"><span class="proj-tech">Express.js</span><span class="proj-tech">JWT</span><span class="proj-tech">Multer</span><span class="proj-tech">Morgan</span><span class="proj-tech">TypeScript</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">Achievements</p>
+  <h2 class="section-title">Recognition</h2>
+  <div class="achiev-grid">
+    <div class="achiev-card">
+      <div class="achiev-icon">⭐</div>
+      <div class="achiev-title">CodeChef 4★ Rating</div>
+      <div class="achiev-desc">Achieved 4-star rating on CodeChef, demonstrating strong competitive programming expertise and consistent high performance.</div>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-icon">🏆</div>
+      <div class="achiev-title">Google Hash Code 2022</div>
+      <div class="achiev-desc">Secured global rank 4,299 — showcasing proficiency in solving large-scale engineering optimization challenges under time pressure.</div>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-icon">💡</div>
+      <div class="achiev-title">1000+ Problems Solved</div>
+      <div class="achiev-desc">Solved over 1,000 algorithmic problems across CodeChef and LeetCode covering arrays, graphs, DP, trees, and more.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Education</p>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-card">
+    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="edu-degree">B.Tech — Computer Science &amp; Engineering</div>
+      <div class="edu-school">Institute of Engineering &amp; Technology, Lucknow (IET)</div>
+      <div class="edu-year">2019 — 2023</div>
+      <span class="edu-cgpa">CGPA: 8.1 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's Work Together</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">Whether you have a project in mind, a job opportunity, or just want to talk tech — my inbox is always open. I'll get back to you quickly.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="contact-label">Location</div><div class="contact-val">Lucknow, Uttar Pradesh, India</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="contact-label">Phone</div><div class="contact-val">+91 8115151342</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-label">Email</div><div class="contact-val">venktesh.iet.btech@gmail.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+          <div><div class="contact-label">LinkedIn</div><div class="contact-val">linkedin.com/in/venktesh-misra</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-github"></i></div>
+          <div><div class="contact-label">GitHub</div><div class="contact-val">github.com/venktesh-misra</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="What's this about?"></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Your message here..."></textarea></div>
+      <button class="btn-send">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Venktesh<span>.</span></div>
+  <div class="footer-copy">© 2026 Venktesh Misra. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="mailto:venktesh.iet.btech@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+  </div>
+</footer>
+
+<script>
+const links = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) current = s.id; });
+  links.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+});
+</script>
+</body>
+</html>
